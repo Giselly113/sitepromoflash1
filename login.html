@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Cadastro - Vyro Promo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;800&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a2d04a4a5b.js" crossorigin="anonymous"></script>
+  <style>
+    /* ===== RESET ===== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body, html { height: 100%; font-family: 'Nunito', sans-serif; }
+
+    /* ===== BODY ===== */
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #005bea, #0b090d);
+      padding: 15px;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 30px 25px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      text-align: center;
+      color: #fff;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ffd43b;
+    }
+
+    .input-box {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 12px 40px 12px 15px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 15px;
+    }
+
+    .input-box i {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #ffd43b;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #00aaff, #005bea);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    button:hover { transform: scale(1.05); }
+
+    .toggle {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .toggle span {
+      color: #ffd43b;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .msg {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #ff5252;
+    }
+
+    /* ===== RESPONSIVO ===== */
+    @media(max-width: 480px) {
+      .container {
+        padding: 25px 20px;
+      }
+      h2 { font-size: 1.5rem; }
+      .input-box input { padding: 10px 35px 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 id="formTitle">Entrar</h2>
+
+    <div id="nameBox" class="input-box" style="display:none;">
+      <input type="text" id="name" placeholder="Nome completo">
+      <i class="fas fa-user"></i>
+    </div>
+
+    <div class="input-box">
+      <input type="email" id="email" placeholder="E-mail">
+      <i class="fas fa-envelope"></i>
+    </div>
+
+    <div class="input-box">
+      <input type="password" id="password" placeholder="Senha">
+      <i class="fas fa-lock"></i>
+    </div>
+
+    <button id="submitBtn" onclick="entrar()">Entrar</button>
+
+    <p class="toggle" id="toggleText">
+      Não tem conta? <span onclick="alternar()">Cadastre-se</span>
+    </p>
+
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <!-- Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBKBfq3LVRX9CWchlx4Xl-1k03NxEjXhMU",
+    authDomain: "garimpatudo-c1d44.firebaseapp.com",
+    projectId: "garimpatudo-c1d44",
+    storageBucket: "garimpatudo-c1d44.appspot.com",
+    messagingSenderId: "1095541536253",
+    appId: "1:1095541536253:web:3ca5da84d0fff9fc9c1594"
+  };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let modoCadastro = false;
+
+    window.alternar = () => {
+      modoCadastro = !modoCadastro;
+      const formTitle = document.getElementById("formTitle");
+      const nameBox = document.getElementById("nameBox");
+      const submitBtn = document.getElementById("submitBtn");
+      const toggleText = document.getElementById("toggleText");
+
+      if (modoCadastro) {
+        formTitle.textContent = "Cadastrar";
+        nameBox.style.display = "block";
+        submitBtn.textContent = "Cadastrar";
+        toggleText.innerHTML = `Já tem conta? <span onclick="alternar()">Entrar</span>`;
+      } else {
+        formTitle.textContent = "Entrar";
+        nameBox.style.display = "none";
+        submitBtn.textContent = "Entrar";
+        toggleText.innerHTML = `Não tem conta? <span onclick="alternar()">Cadastre-se</span>`;
+      }
+    };
+
+    window.entrar = async () => {
+      const nome = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const senha = document.getElementById("password").value.trim();
+      const msg = document.getElementById("msg");
+      msg.textContent = "";
+
+      try {
+        if (modoCadastro) {
+          if (!nome || !email || !senha) { msg.textContent = "Preencha todos os campos."; return; }
+          const cred = await createUserWithEmailAndPassword(auth, email, senha);
+          await setDoc(doc(db, "usuarios", cred.user.uid), { nome, email });
+          localStorage.setItem("usuarioNome", nome);
+          window.location.href = "index.html";
+        } else {
+          const cred = await signInWithEmailAndPassword(auth, email, senha);
+          const docRef = doc(db, "usuarios", cred.user.uid);
+          const docSnap = await getDoc(docRef);
+          if (docSnap.exists()) localStorage.setItem("usuarioNome", docSnap.data().nome);
+          window.location.href = "index.html";
+        }
+      } catch (error) {
+        msg.textContent = error.message.includes("auth/") ? "E-mail ou senha incorretos." : "Erro: " + error.message;
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PromoFlash ⚡ Ofertas do Dia</title>
+
+  <!-- ICONES / FONTES -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+ <!-- FONT AWESOME -->
+<link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+
+:root{
+  --azul:#008fa9;
+  --azul2:#00869a;
+  --bg:#f4f6fb;
+  --texto:#101828;
+  --cinza:#667085;
+  --borda:#e9eef5;
+  --card:#ffffff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--bg);
+  color:var(--texto);
+  padding-top:90px;
+  padding-bottom:85px;
+}
+
+/* =========================
+HEADER
+========================= */
+
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  height:78px;
+
+  background:#fff;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+
+  padding:0 22px;
+
+  border-bottom:1px solid var(--borda);
+
+  z-index:1000;
+}
+
+.logo{
+  text-decoration:none;
+  color:var(--azul);
+  font-size:28px;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+
+/* SEARCH */
+
+.search{
+  flex:1;
+  max-width:520px;
+  position:relative;
+}
+
+.search input{
+  width:100%;
+  height:48px;
+
+  border:1px solid var(--borda);
+  border-radius:15px;
+
+  background:#ffffff;
+
+  padding:0 48px 0 18px;
+
+  font-size:15px;
+  outline:none;
+
+  transition:.2s;
+}
+
+.search input:focus{
+  background:#fff;
+  border-color:var(--azul);
+  box-shadow:0 0 0 4px rgba(20,86,255,.08);
+}
+
+.search i{
+  position:absolute;
+  right:18px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#98a2b3;
+}
+
+/* MENU */
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+nav a{
+  text-decoration:none;
+  color:#344054;
+  font-weight:600;
+  transition:.2s;
+}
+
+nav a:hover{
+  color:var(--azul);
+}
+
+.menu-btn{
+  display:none;
+  background:none;
+  border:none;
+  font-size:22px;
+  color:#111;
+  cursor:pointer;
+}
+
+/* BOTÃO APP */
+
+.install-header{
+  display:none;
+  align-items:center;
+  gap:10px;
+
+  border:none;
+
+  background:linear-gradient(90deg,var(--azul),var(--azul2));
+  color:#fff;
+
+  border-radius:14px;
+
+  padding:10px 16px;
+
+  cursor:pointer;
+
+  font-size:13px;
+  font-weight:700;
+
+  box-shadow:0 10px 24px rgba(20,86,255,.22);
+}
+
+.install-header i{
+  font-size:18px;
+}
+
+.install-text{
+  display:flex;
+  flex-direction:column;
+  line-height:1.1;
+}
+
+.install-text .line1{
+  font-size:11px;
+  opacity:.85;
+}
+
+.install-text .line2{
+  font-size:13px;
+}
+
+/* =========================
+HERO
+========================= */
+
+.hero{
+  max-width:1250px;
+  margin:0 auto 26px;
+  padding:0 20px;
+}
+
+.hero-box{
+  position:relative;
+  overflow:hidden;
+
+  border-radius:30px;
+
+  min-height:260px;
+
+  display:flex;
+  align-items:center;
+
+  padding:42px;
+
+ background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+
+  box-shadow:0 25px 50px rgba(0,0,0,.12);
+}
+
+.hero-box::before{
+  content:"";
+  position:absolute;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  background:rgba(255,255,255,.07);
+  right:-120px;
+  top:-160px;
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:580px;
+}
+
+.hero-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.18);
+
+  color:#fff;
+
+  padding:10px 16px;
+
+  border-radius:999px;
+
+  font-size:13px;
+
+  margin-bottom:18px;
+}
+
+.hero h1{
+  color:#fff;
+  font-size:50px;
+  line-height:1.05;
+  letter-spacing:-2px;
+
+  margin-bottom:18px;
+}
+
+.hero p{
+  color:rgba(255,255,255,.88);
+  font-size:17px;
+  line-height:1.6;
+}
+
+.hero-btns{
+  display:flex;
+  gap:14px;
+  margin-top:28px;
+}
+
+.hero-btn{
+  height:52px;
+  padding:0 24px;
+
+  border-radius:16px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  text-decoration:none;
+  font-weight:700;
+
+  transition:.2s;
+}
+
+.hero-btn.primary{
+  background:#fff;
+  color:var(--azul);
+}
+
+.hero-btn.secondary{
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.18);
+}
+
+/* =========================
+ATALHOS
+========================= */
+
+.top-icons{
+  max-width:1250px;
+  margin:0 auto 28px;
+  padding:0 20px;
+
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:16px;
+}
+
+.icon-box{
+  width:120px;
+  height:95px;
+
+  background:#fff;
+
+  border:1px solid var(--borda);
+
+  border-radius:22px;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  gap:10px;
+
+  text-decoration:none;
+  color:#344054;
+
+  transition:.25s;
+}
+
+.icon-box:hover{
+  transform:translateY(-6px);
+  box-shadow:0 14px 30px rgba(0,0,0,.08);
+}
+
+.icon-box i{
+  font-size:22px;
+  color:var(--azul);
+}
+
+/* =========================
+GRID
+========================= */
+
+main{
+  max-width:1250px;
+  margin:auto;
+
+  padding:0 20px 30px;
+
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:24px;
+}
+
+/* =========================
+CARD
+========================= */
+
+.card{
+  position:relative;
+
+  background:rgba(255,255,255,.96);
+
+  border:1px solid var(--borda);
+
+  border-radius:28px;
+
+  overflow:hidden;
+
+  backdrop-filter:blur(14px);
+
+  transition:.25s;
+
+  cursor:pointer;
+
+  animation:fade .4s ease;
+}
+
+.card:hover{
+  transform:translateY(-7px);
+  box-shadow:0 22px 45px rgba(0,0,0,.08);
+}
+
+.produto{
+  width:100%;
+  height:250px;
+
+  object-fit:contain;
+
+  background:#fff;
+
+  padding:24px;
+
+  transition:.3s;
+}
+
+.card:hover .produto{
+  transform:scale(1.04);
+}
+
+.logoLoja{
+  position:absolute;
+  top:18px;
+  right:18px;
+
+  width:58px;
+  height:58px;
+
+  border-radius:50%;
+
+  object-fit:contain;
+
+  background:#fff;
+
+  border:2px solid #fff;
+
+  padding:7px;
+
+  box-shadow:0 8px 20px rgba(0,0,0,.14);
+}
+
+.info{
+  padding:22px;
+}
+
+.categoria{
+  display:inline-flex;
+  align-items:center;
+
+  background:#eef4ff;
+  color:var(--azul);
+
+  padding:8px 14px;
+
+  border-radius:999px;
+
+  font-size:12px;
+  font-weight:700;
+
+  margin-bottom:14px;
+}
+
+h2{
+  font-size:20px;
+  line-height:1.45;
+  margin-bottom:12px;
+
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.tempo{
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  font-size:14px;
+  color:#667085;
+}
+
+.precos{
+  display:flex;
+  align-items:end;
+  gap:12px;
+
+  margin-top:22px;
+}
+
+.precos .novo{
+  color:var(--azul);
+
+  font-size:34px;
+  font-weight:800;
+
+  letter-spacing:-1px;
+}
+
+.precos .antigo{
+  color:#98a2b3;
+
+  text-decoration:line-through;
+
+  font-size:15px;
+}
+
+.btn{
+  width:100%;
+  height:54px;
+
+  margin-top:24px;
+
+  border-radius:16px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+
+  text-decoration:none;
+
+  background:linear-gradient(90deg,var(--azul),var(--azul2));
+  color:#fff;
+
+  font-weight:700;
+
+  box-shadow:0 12px 24px rgba(20,86,255,.20);
+
+  transition:.2s;
+}
+
+.btn:hover{
+  transform:scale(1.02);
+}
+
+/* =========================
+FOOTER
+========================= */
+
+footer{
+  background:#fff;
+
+  border-top:1px solid var(--borda);
+
+  padding:34px 20px;
+
+  text-align:center;
+
+  color:#667085;
+  font-size:14px;
+}
+
+/* =========================
+BOTTOM BAR
+========================= */
+
+.mobile-bar{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+
+  height:72px;
+
+  background:#fff;
+
+  border-top:1px solid var(--borda);
+
+  display:none;
+  justify-content:space-around;
+  align-items:center;
+
+  z-index:999;
+}
+
+.mobile-bar a{
+  text-decoration:none;
+  color:#667085;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+
+  font-size:12px;
+  font-weight:600;
+}
+
+.mobile-bar i{
+  font-size:20px;
+}
+
+/* =========================
+ANIMAÇÃO
+========================= */
+
+@keyframes fade{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:none;
+  }
+}
+
+
+
+  nav.ativo{
+    left:0;
+  }
+
+  .search{
+    display:none;
+  }
+
+  .hero-box{
+    min-height:auto;
+    padding:34px 26px;
+  }
+
+  .hero h1{
+    font-size:36px;
+  }
+
+  .hero p{
+    font-size:15px;
+  }
+
+  .hero-btns{
+    flex-direction:column;
+  }
+
+  .mobile-bar{
+    display:flex;
+  }
+
+
+
+@media(max-width:600px){
+
+  body{
+    padding-top:82px;
+  }
+
+  header{
+    padding:0 16px;
+  }
+
+  .logo{
+    font-size:23px;
+  }
+
+  .hero{
+    padding:0 14px;
+  }
+
+  .hero h1{
+    font-size:30px;
+  }
+
+  .top-icons{
+    padding:0 14px;
+    gap:12px;
+  }
+
+  .icon-box{
+    width:102px;
+    height:88px;
+  }
+
+  main{
+    padding:0 14px 30px;
+    grid-template-columns:1fr;
+  }
+
+  .produto{
+    height:230px;
+  }
+
+  .precos .novo{
+    font-size:28px;
+  }
+
+  .install-text{
+    display:none;
+  }
+
+}
+/* FOOTER */
+
+.footer{
+  background:#0f172a;
+  color:#fff;
+  margin-top:60px;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+
+.footer-top{
+  max-width:1300px;
+  margin:auto;
+  padding:55px 25px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:40px;
+}
+
+.footer-logo h2{
+  font-size:30px;
+  margin-bottom:12px;
+  font-weight:800;
+}
+
+.footer-logo p{
+  color:#cbd5e1;
+  line-height:1.7;
+  font-size:15px;
+}
+
+.footer-links h3,
+.footer-social h3{
+  margin-bottom:18px;
+  font-size:18px;
+}
+
+.footer-links{
+  display:flex;
+  flex-direction:column;
+}
+
+.footer-links a{
+  color:#cbd5e1;
+  text-decoration:none;
+  margin-bottom:12px;
+  transition:.3s;
+  font-size:15px;
+}
+
+.footer-links a:hover{
+  color:#3b82f6;
+  transform:translateX(5px);
+}
+
+.social-icons{
+  display:flex;
+  gap:12px;
+}
+
+.social-icons a{
+  width:45px;
+  height:45px;
+  border-radius:14px;
+  background:#1e293b;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:18px;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.social-icons a:hover{
+  background:#2563eb;
+  transform:translateY(-4px);
+}
+
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.08);
+  text-align:center;
+  padding:20px;
+  color:#94a3b8;
+  font-size:14px;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:768px){
+
+  .footer-top{
+    gap:30px;
+  }
+
+  .footer-logo{
+    text-align:center;
+  }
+
+  .footer-links,
+  .footer-social{
+    align-items:center;
+    text-align:center;
+  }
+
+  .social-icons{
+    justify-content:center;
+  }
+
+}
+
+/* =========================
+   HEADER RESPONSIVO
+========================= */
+
+.header{
+  width:100%;
+  height:75px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:0 24px;
+
+  background:#fff;
+
+  position:sticky;
+  top:0;
+  z-index:999;
+
+  box-shadow:0 4px 20px rgba(0,0,0,.06);
+}
+
+/* LOGO */
+
+.logo{
+  font-size:28px;
+  font-weight:800;
+  color: #008fa9;
+}
+
+/* BOTÃO MENU */
+
+.menu-toggle{
+  width:45px;
+  height:45px;
+
+  border:none;
+  border-radius:12px;
+
+  background:#ffffff;
+  color:#000000;
+
+  font-size:20px;
+  cursor:pointer;
+
+  display:none;
+
+  align-items:center;
+  justify-content:center;
+}
+
+/* MENU */
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+/* LINKS */
+
+nav a{
+  text-decoration:none;
+
+  color:#111827;
+  font-weight:700;
+
+  padding:12px 16px;
+  border-radius:12px;
+
+  transition:.3s;
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+nav a:hover{
+  background:#eff6ff;
+  color:#ffffff;
+}
+
+/* BOTÃO SAIR */
+
+.btn-sair{
+  border:none;
+
+  background:#ef4444;
+  color:#fff;
+
+  padding:12px 18px;
+
+  border-radius:12px;
+
+  font-weight:700;
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  transition:.3s;
+}
+
+.btn-sair:hover{
+  background:#dc2626;
+}
+
+/* BOTÃO X */
+
+.fechar-menu{
+  display:none;
+}
+
+/* OVERLAY */
+
+.overlay{
+  display:none;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:900px){
+
+  .header{
+    height:70px;
+    padding:0 18px;
+  }
+
+  .logo{
+    font-size:24px;
+  }
+
+  /* MOSTRAR BOTÃO MENU */
+
+  .menu-toggle{
+    display:flex;
+  }
+
+  /* MENU LATERAL */
+
+  nav{
+    position:fixed;
+
+    top:0;
+    left:-280px;
+
+    width:280px;
+    height:100vh;
+
+    background:#ffffff;
+
+    flex-direction:column;
+    align-items:flex-start;
+
+    padding:90px 20px;
+
+    transition:.3s;
+
+    box-shadow:10px 0 30px rgba(0,0,0,.08);
+
+    z-index:1001;
+  }
+
+  nav.active{
+    left:0;
+  }
+
+  /* LINKS */
+
+  nav a{
+    width:100%;
+    font-size:16px;
+  }
+
+  /* BOTÃO SAIR */
+
+  .btn-sair{
+    width:100%;
+    justify-content:center;
+    margin-top:10px;
+  }
+
+  /* BOTÃO FECHAR */
+
+  .fechar-menu{
+    position:absolute;
+
+    top:20px;
+    right:20px;
+
+    width:42px;
+    height:42px;
+
+    border:none;
+    border-radius:12px;
+
+    background:#f1f5f9;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:22px;
+
+    cursor:pointer;
+  }
+
+  /* OVERLAY */
+
+  .overlay{
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:.3s;
+
+    z-index:1000;
+
+    display:block;
+  }
+
+  .overlay.active{
+    opacity:1;
+    visibility:visible;
+  }
+
+}
+
+
+
+/* LINKS */
+
+nav a{
+  width:100%;
+  padding:14px 16px;
+  border-radius:12px;
+
+  text-decoration:none;
+  color:#111827;
+
+  font-weight:700;
+  margin-bottom:10px;
+
+  transition:.3s;
+}
+
+nav a:hover{
+  background:#eff6ff;
+  color:#2563eb;
+}
+
+/* BOTÃO MENU */
+
+.menu-toggle{
+  border:none;
+  background:#007e91;
+  color:#fff;
+
+  width:45px;
+  height:45px;
+
+  border-radius:12px;
+  cursor:pointer;
+  font-size:20px;
+}
+
+/* OVERLAY */
+
+.overlay{
+  position:fixed;
+  inset:0;
+
+  background:rgba(0,0,0,.45);
+
+  opacity:0;
+  visibility:hidden;
+
+  transition:.3s;
+  z-index:1000;
+}
+
+.overlay.active{
+  opacity:1;
+  visibility:visible;
+}
+</style>
+
+
+
+</head>
+<body>
+<header>
+  <button class="menu-btn"><i class="fa fa-bars"></i></button>
+  <a href="index.html" class="logo">PROMOFLASH</a>
+<!-- BOTÃO MENU -->
+<button class="menu-toggle" onclick="abrirMenu()">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+<!-- MENU -->
+<nav id="menu">
+
+  <!-- BOTÃO FECHAR -->
+  <button class="fechar-menu" onclick="fecharMenu()">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
+
+  <a href="index.html">Início</a>
+  <a href="ofertas.html">Ofertas</a>
+  <a href="contato.html">Contato</a>
+
+</nav>
+
+<!-- FUNDO ESCURO -->
+<div class="overlay" onclick="fecharMenu()"></div>
+  <button id="btnInstall" class="install-header">
+  <i class="fa fa-download"></i>
+  <div class="install-text">
+    <span class="line1">Baixe o app PromoFlash</span>
+    <strong class="line2">Ofertas todos os dias</strong>
+  </div>
+</button>
+
+  <div class="search">
+    <input type="text" id="busca" placeholder="Buscar ofertas...">
+    <i class="fa fa-search"></i>
+  </div>
+
+  </nav>
+
+</header>
+<section class="hero">
+
+  <div class="hero-box">
+
+    <div class="hero-content">
+
+      <div class="hero-tag">
+        <i class="fa-solid fa-bolt"></i>
+        Promoções verificadas diariamente
+      </div>
+
+      <h1>
+        As melhores ofertas da internet
+      </h1>
+
+      <p>
+        Economize todos os dias com promoções reais das maiores lojas do Brasil.
+      </p>
+
+      <div class="hero-btns">
+
+        <a href="#" class="hero-btn primary">
+          Ver ofertas
+        </a>
+
+        <a href="#" class="hero-btn secondary">
+          Baixar App
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="top-icons">
+
+  <a href="https://t.me/radarrdeofertas/1" class="icon-box">
+    <i class="fa-brands fa-telegram"></i>
+    <span>Telegram</span>
+  </a>
+
+  <a href="https://wa.me/11961486871" class="icon-box">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span>WhatsApp</span>
+  </a>
+
+  <a href="https://www.instagram.com/promoflashbr.oficial?igsh=b3cwMHBsaXg4b3Ri" class="icon-box">
+    <i class="fa-brands fa-instagram"></i>
+    <span>Instagram</span>
+  </a>
+
+  <a href="contato.html" class="icon-box">
+    <i class="fa-solid fa-headset"></i>
+    <span>Suporte</span>
+  </a>
+
+</section>
+<main id="listaProdutos">
+  <p style="grid-column:1/-1;text-align:center;color:#666">Carregando ofertas...</p>
+</main>
+
+<footer class="footer">
+  
+  <div class="footer-top">
+    <div class="footer-logo">
+      <h2>Promoflash</h2>
+      <p>As melhores ofertas da internet todos os dias </p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Institucional</h3>
+      <a href="sobre.html">Sobre Nós</a>
+      <a href="contato.html">Contato</a>
+      <a href="politica-privacidade.html">Política de Privacidade</a>
+      <a href="termos-uso.html">Termos de Uso</a>
+    </div>
+
+    <div class="footer-links">
+      <h3>Categorias</h3>
+      <a href="eletronicos.html">Eletrônicos</a>
+      <a href="casa.html">Casa</a>
+      <a href="moda.html">Moda</a>
+      <a href="games.html">Games</a>
+    </div>
+
+    <div class="footer-social">
+      <h3>Redes Sociais</h3>
+
+      <div class="social-icons">
+        <a href="https://www.instagram.com/promoflashbr.oficial?igsh=b3cwMHBsaXg4b3Ri" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/promoflashbr" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/11961486871" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://t.me/radarrdeofertas/1" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Promoflash — Todos os direitos reservados.
+  </div>
+
+</footer>
+</script>
+
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { 
+  getFirestore, 
+  collection, 
+  query, 
+  orderBy, 
+  getDocs 
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBKBfq3LVRX9CWchlx4Xl-1k03NxEjXhMU",
+  authDomain: "garimpatudo-c1d44.firebaseapp.com",
+  projectId: "garimpatudo-c1d44",
+  storageBucket: "garimpatudo-c1d44.appspot.com",
+  messagingSenderId: "1095541536253",
+  appId: "1:1095541536253:web:3ca5da84d0fff9fc9c1594"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+/* ===== TEMPO ===== */
+function tempo(ts){
+  if(!ts) return "Postado agora";
+
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  const diff = Math.floor((Date.now() - d.getTime()) / 1000);
+
+  if (diff < 60) return "Postado agora";
+
+  const min = Math.floor(diff / 60);
+  if (min < 60) return `Postado há ${min} min`;
+
+  const h = Math.floor(min / 60);
+  if (h < 24) return `Postado há ${h}h`;
+
+  const dias = Math.floor(h / 24);
+  if (dias < 30) return `Postado há ${dias} dia${dias > 1 ? "s" : ""}`;
+
+const meses = Math.floor(dias / 30);
+  if(meses < 12) return `Postado há ${meses} ${meses === 1 ? "mês" : "meses"}`;
+
+  const anos = Math.floor(meses / 12);
+  return `Postado há ${anos} ano${anos > 1 ? "s" : ""}`;
+}
+
+
+/* ===== ABRIR DETALHES ===== */
+window.abrirResumo = function(id){
+  window.location.href = `detalhes.html?id=${id}`;
+}
+
+/* ===== CARREGAR PRODUTOS ===== */
+async function carregarProdutos(filtro = ""){
+  const lista = document.getElementById("listaProdutos");
+  lista.innerHTML = `<p style="grid-column:1/-1;text-align:center">Carregando ofertas...</p>`;
+
+  try{
+    const q = query(collection(db,"produtos"), orderBy("timestamp","desc"));
+    const snap = await getDocs(q);
+    lista.innerHTML = "";
+
+    let achou = false;
+
+    snap.forEach(doc=>{
+      const p = doc.data();
+      const id = doc.id;
+
+      if(!filtro || p.nome?.toLowerCase().includes(filtro)){
+        achou = true;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.onclick = ()=>abrirResumo(id);
+
+        card.innerHTML = `
+          <img class="produto" src="${p.imagem || 'https://via.placeholder.com/400'}">
+
+          <img class="logoLoja" src="${p.logoLoja || 'https://via.placeholder.com/80'}">
+
+          <div class="info">
+            ${p.categoria ? `<div class="categoria">${p.categoria}</div>` : ""}
+
+            <h2>${p.nome || "Produto sem nome"}</h2>
+
+            <div class="tempo">
+              <i class="fa fa-clock"></i> ${tempo(p.timestamp)}
+            </div>
+
+            <div class="precos">
+              <span class="novo">R$ ${p.preco || "-"}</span>
+              ${p.precoAntigo ? `<span class="antigo">R$ ${p.precoAntigo}</span>` : ""}
+            </div>
+
+          <a class="btn"
+   onclick="event.stopPropagation(); abrirdetalhes('${id}')">
+   Pegar promoção
+</a>
+          </div>
+        `;
+        lista.appendChild(card);
+      }
+    });
+
+    if(!achou){
+      lista.innerHTML = `<p style="grid-column:1/-1;text-align:center">Nenhuma oferta encontrada.</p>`;
+    }
+
+  }catch(e){
+    console.error(e);
+    lista.innerHTML = `<p style="grid-column:1/-1;text-align:center">Erro ao carregar ofertas.</p>`;
+  }
+}
+
+/* ===== BUSCA ===== */
+document.getElementById("busca").addEventListener("input",e=>{
+  carregarProdutos(e.target.value.toLowerCase());
+});
+/* ===== MENU MOBILE ===== */
+document.querySelector(".menu-btn").addEventListener("click",()=>{
+  document.getElementById("menu").classList.toggle("ativo");
+});
+/* ===== INICIAL ===== */
+carregarProdutos();
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  let deferredPrompt;
+  const btnInstall = document.getElementById("btnInstall");
+
+  if (!btnInstall) return;
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    btnInstall.style.display = "flex";
+  });
+
+  btnInstall.addEventListener("click", () => {
+    if (!deferredPrompt) return;
+
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => {
+      deferredPrompt = null;
+      btnInstall.style.display = "none";
+    });
+  });
+
+});
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js");
+}
+</script>
+<div class="mobile-bar">
+
+  <a href="index.html">
+    <i class="fa-solid fa-house"></i>
+    <span>Início</span>
+  </a>
+
+  <a href="index.html">
+    <i class="fa-solid fa-fire"></i>
+    <span>Ofertas</span>
+  </a>  
+
+  <a href="index.html">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span>Buscar</span>
+  </a>
+
+  <a href="index.html">
+    <i class="fa-solid fa-user"></i>
+    <span>Conta</span>
+  </a>
+<script>
+const menu = document.getElementById("menu");
+const overlay = document.querySelector(".overlay");
+
+function abrirMenu(){
+  menu.classList.add("active");
+  overlay.classList.add("active");
+}
+
+function fecharMenu(){
+  menu.classList.remove("active");
+  overlay.classList.remove("active");
+}
+</script>
+</div>
+</body>
+</html>
+
+

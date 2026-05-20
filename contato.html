@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato — PromoFlash</title>
+
+  <!-- ICONES -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --azul:#0a3b77;
+      --azul2:#0e63d1;
+      --bg:#f4f6fb;
+      --texto:#02162f;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
+    body{
+      background:var(--bg);
+      color:var(--texto);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+
+    .box{
+      background:#fff;
+      max-width:420px;
+      width:100%;
+      padding:32px;
+      border-radius:20px;
+      box-shadow:0 12px 30px rgba(0,0,0,.1);
+      text-align:center;
+    }
+
+    .box h1{
+      font-size:26px;
+      font-weight:800;
+      margin-bottom:8px;
+    }
+
+    .box p{
+      color:#555;
+      margin-bottom:26px;
+      font-size:15px;
+    }
+
+    .contato{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    .btn{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      padding:14px;
+      border-radius:14px;
+      font-weight:700;
+      text-decoration:none;
+      font-size:16px;
+      transition:.2s;
+    }
+
+    .btn i{
+      font-size:22px;
+    }
+
+    .btn.whatsapp{
+      background:#25d366;
+      color:#fff;
+    }
+
+    .btn.instagram{
+      background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4);
+      color:#fff;
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 8px 18px rgba(0,0,0,.15);
+    }
+
+    .voltar{
+      margin-top:22px;
+      display:inline-block;
+      font-size:14px;
+      color:var(--azul2);
+      text-decoration:none;
+      font-weight:600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1>Fale com a gente 📲</h1>
+    <p>Escolha um dos canais abaixo para entrar em contato com o PromoFlash</p>
+
+    <div class="contato">
+      <!-- WHATSAPP -->
+      <a 
+        href="https://wa.me/5599999999999" 
+        target="_blank"
+        class="btn whatsapp">
+        <i class="fa-brands fa-whatsapp"></i>
+        WhatsApp
+      </a>
+
+      <!-- INSTAGRAM -->
+      <a 
+        href="https://instagram.com/promoflash" 
+        target="_blank"
+        class="btn instagram">
+        <i class="fa-brands fa-instagram"></i>
+        Instagram
+      </a>
+    </div>
+
+    <a href="index.html" class="voltar">← Voltar para o início</a>
+  </div>
+
+</body>
+</html>
